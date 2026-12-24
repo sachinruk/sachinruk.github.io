@@ -23,3 +23,22 @@
   background-color: #004182;
   color: #fff;
 }
+
+.reading-time {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--bs-secondary-color, #adb5bd);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.jev-payload div.sourceCode, .jev-payload pre.sourceCode {
+  background: #171e28;
+  border-radius: 10px;
+}
+.jev-payload pre.sourceCode { padding: 1rem; }
+.jev-payload code span.dt { color: #61e4d4; }
+.jev-payload code span.st { color: #ffe0a3; }
+.jev-payload code span.kw { color: #ff9fc9; font-weight: bold; }
+.jev-payload code span.fu { color: #c2cde0; }
