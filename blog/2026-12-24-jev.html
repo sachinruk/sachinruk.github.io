@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-24">
 
-<title>Converting LLMs to Decision Models – deepschool.ai</title>
+<title>jev – deepschool.ai</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -146,11 +145,11 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="Converting LLMs to Decision Models – deepschool.ai">
+<meta property="og:title" content="deepschool.ai">
 <meta property="og:description" content="">
 <meta property="og:image" content="https://deepschool.ai/images/jev/mario.gif">
 <meta property="og:site_name" content="deepschool.ai">
-<meta name="twitter:title" content="Converting LLMs to Decision Models – deepschool.ai">
+<meta name="twitter:title" content="deepschool.ai">
 <meta name="twitter:description" content="">
 <meta name="twitter:image" content="https://deepschool.ai/images/jev/mario.gif">
 <meta name="twitter:card" content="summary_large_image">
@@ -203,21 +202,22 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-does-the-prompt-look-like" id="toc-what-does-the-prompt-look-like" class="nav-link active" data-scroll-target="#what-does-the-prompt-look-like">1. What does the prompt look like?</a></li>
-  <li><a href="#getting-a-probability-out-of-true-and-false" id="toc-getting-a-probability-out-of-true-and-false" class="nav-link" data-scroll-target="#getting-a-probability-out-of-true-and-false">2. Getting a probability out of true and false</a></li>
-  <li><a href="#what-if-mario-has-four-options" id="toc-what-if-mario-has-four-options" class="nav-link" data-scroll-target="#what-if-mario-has-four-options">3. What if Mario has four options?</a></li>
+  <li><a href="#what-does-the-prompt-look-like" id="toc-what-does-the-prompt-look-like" class="nav-link active" data-scroll-target="#what-does-the-prompt-look-like">1. What Does the Prompt Look Like?</a></li>
+  <li><a href="#getting-a-probability-out-of-true-and-false" id="toc-getting-a-probability-out-of-true-and-false" class="nav-link" data-scroll-target="#getting-a-probability-out-of-true-and-false">2. Getting a Probability Out of <code>true</code> and <code>false</code></a></li>
+  <li><a href="#what-if-mario-has-four-options" id="toc-what-if-mario-has-four-options" class="nav-link" data-scroll-target="#what-if-mario-has-four-options">3. What If Mario Has Four Options?</a></li>
   <li><a href="#letter-bias" id="toc-letter-bias" class="nav-link" data-scroll-target="#letter-bias">4. Letter Bias</a></li>
-  <li><a href="#a-draft-model-with-zero-parameters" id="toc-a-draft-model-with-zero-parameters" class="nav-link" data-scroll-target="#a-draft-model-with-zero-parameters">5. A draft model with zero parameters</a></li>
-  <li><a href="#making-the-draft-work-with-xgrammar" id="toc-making-the-draft-work-with-xgrammar" class="nav-link" data-scroll-target="#making-the-draft-work-with-xgrammar">6. Making the draft work with XGrammar</a>
+  <li><a href="#a-draft-model-with-zero-parameters" id="toc-a-draft-model-with-zero-parameters" class="nav-link" data-scroll-target="#a-draft-model-with-zero-parameters">5. A Draft Model with Zero Parameters</a></li>
+  <li><a href="#making-the-draft-work-with-xgrammar" id="toc-making-the-draft-work-with-xgrammar" class="nav-link" data-scroll-target="#making-the-draft-work-with-xgrammar">6. Making the Draft Work with XGrammar</a>
   <ul class="collapse">
-  <li><a href="#how-much-faster-was-it" id="toc-how-much-faster-was-it" class="nav-link" data-scroll-target="#how-much-faster-was-it">6.1 How much faster was it?</a></li>
+  <li><a href="#how-much-faster-was-it" id="toc-how-much-faster-was-it" class="nav-link" data-scroll-target="#how-much-faster-was-it">6.1 How Much Faster Was It?</a></li>
   </ul></li>
-  <li><a href="#what-if-i-have-more-than-one-question" id="toc-what-if-i-have-more-than-one-question" class="nav-link" data-scroll-target="#what-if-i-have-more-than-one-question">7. What if I have more than one question?</a></li>
+  <li><a href="#what-if-i-have-more-than-one-question" id="toc-what-if-i-have-more-than-one-question" class="nav-link" data-scroll-target="#what-if-i-have-more-than-one-question">7. What If I Have More Than One Question?</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><small class="reading-time">12 min read</small></header>
 <div class="newsletter-subscribe newsletter-top" id="newsletter-top">
   <form onsubmit="submitNewsletter(event, 'top')" class="newsletter-form-inline">
     <span class="newsletter-icon">✉</span>
@@ -232,36 +232,12 @@ window.Quarto = {
   <div class="newsletter-status" id="newsletter-status-top"></div>
 </div>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Converting LLMs to Decision Models</h1>
-  <div class="quarto-categories">
-    <div class="quarto-category">LLMs</div>
-    <div class="quarto-category">Inference</div>
-    <div class="quarto-category">Machine Learning</div>
-  </div>
-  </div>
 
 
 
-<div class="quarto-title-meta">
-
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">December 24, 2026</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
-
-
-<small class="reading-time">12 min read</small></header>
-
-
+<hr>
+<p>title: “Converting LLMs to Decision Models”</p>
+<p>date: 2026-12-24 categories: [LLMs, Inference, Machine Learning] excerpt: “I got Qwen to play Mario and Snake. Here’s how to get a probability for every move, and why my draft model is a JSON string.” image: ../images/jev/mario.gif toc: true —</p>
 <p>TypeSafe’s Jev got the world talking about probabilities all over again. This blog is about how I converted a “normal” causal LLM like Qwen into a decision model. I got Qwen3.5-2B to play Super Mario Bros.&nbsp;I sampled each move from the probabilities shown on the right. No fine-tuning was involved in this work.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -277,8 +253,8 @@ window.Quarto = {
 <p>Most explanations I’ve read stop after the first part. The second part is just as important to serve decision models at scale. I ended up using speculative decoding with a draft model that has precisely zero parameters (you read that right).</p>
 <p>I’ll use Qwen throughout, but you can apply the same idea to any causal LLM.</p>
 <section id="what-does-the-prompt-look-like" class="level2">
-<h2 class="anchored" data-anchor-id="what-does-the-prompt-look-like">1. What does the prompt look like?</h2>
-<p>Let’s take a single frame from Super Mario Bros and ask Qwen whether Mario should jump. For this example I’ll use a screenshot so you can see where the image fits into the prompt.</p>
+<h2 class="anchored" data-anchor-id="what-does-the-prompt-look-like">1. What Does the Prompt Look Like?</h2>
+<p>Let’s take a single frame from Super Mario Bros and ask Qwen whether Mario should jump.</p>
 <p><strong>a. System prompt</strong></p>
 <blockquote class="blockquote">
 <p>Respond with a single JSON object in the requested format. Don’t include an explanation.</p>
@@ -289,26 +265,28 @@ window.Quarto = {
 <p>Should Mario jump now to clear the Goomba?</p>
 </blockquote>
 <p><strong>c.&nbsp;Requested structure</strong></p>
-<p>I include the following in the same user message. The boolean means that the model should only output <code>true</code> or <code>false</code> tokens in the response.</p>
+<p>I include the following in the same user message to tell Qwen that <code>jump</code> should be either <code>true</code> or <code>false</code>.</p>
 <pre class="text"><code>{"jump": boolean}</code></pre>
 <p><strong>d.&nbsp;Example response</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"jump"</span><span class="fu">:</span><span class="kw">true</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If I already know every character in the response apart from <code>true</code> or <code>false</code>, why give the model the freedom to write anything else? In sections 5 and 6 below, we’ll use the <a href="#a-draft-model-with-zero-parameters">draft model</a> to propose the response and <a href="#making-the-draft-work-with-xgrammar">XGrammar</a> to enforce its structure during decoding. Even if Qwen would prefer to write <code>{"jump":"yes","reason":"Goomba ahead"}</code>, it can’t invent a field or return a value outside the two we’ve allowed.</p>
+<p>If I already know every character in the response apart from <code>true</code> or <code>false</code>, why give the model the freedom to write anything else?</p>
+<p>In sections 5 and 6, we’ll use a <a href="#a-draft-model-with-zero-parameters">draft model</a> to propose the response and <a href="#making-the-draft-work-with-xgrammar">XGrammar</a> to enforce its structure during decoding.</p>
 </section>
 <section id="getting-a-probability-out-of-true-and-false" class="level2">
-<h2 class="anchored" data-anchor-id="getting-a-probability-out-of-true-and-false">2. Getting a probability out of true and false</h2>
-<p>Let’s pause generation <strong>just after</strong> <code>{"jump":</code>. At this point Qwen has computed a score, or logit, for every token in its vocabulary. We only care about two of them (<code>true_id</code>, <code>false_id</code> both of which are pre-computed).</p>
+<h2 class="anchored" data-anchor-id="getting-a-probability-out-of-true-and-false">2. Getting a Probability Out of <code>true</code> and <code>false</code></h2>
+<p>Let’s pause generation <strong>just after</strong> <code>{"jump":</code>. At this point Qwen has computed a score, or logit, for every token in its vocabulary. We only care about the logits for <code>true</code> and <code>false</code>. Let’s apply a softmax over just those two.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># logits is the vocabulary-sized vector at the next position.</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p_true, p_false <span class="op">=</span> logits[[true_id, false_id]].<span class="bu">float</span>().softmax(dim<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you prefer the equation version of the above code, it is as follows: (let <span class="math inline">\(z_t\)</span> and <span class="math inline">\(z_f\)</span> be the logits for <code>true</code> and <code>false</code>).</p>
+<p>If you prefer maths, let <span class="math inline">\(z_t\)</span> and <span class="math inline">\(z_f\)</span> be the logits for <code>true</code> and <code>false</code> respectively.</p>
 <p><span class="math display">\[
 P(\text{true}) = \frac{e^{z_t}}{e^{z_t}+e^{z_f}}
 \]</span></p>
+<p>An 80% probability here means Qwen favours jumping. It doesn’t mean Mario has an 80% chance of clearing the Goomba.</p>
 </section>
 <section id="what-if-mario-has-four-options" class="level2">
-<h2 class="anchored" data-anchor-id="what-if-mario-has-four-options">3. What if Mario has four options?</h2>
+<h2 class="anchored" data-anchor-id="what-if-mario-has-four-options">3. What If Mario Has Four Options?</h2>
 <p>In the actual game, a short hop might get Mario over a Goomba but land him in the middle of a pit. So let’s give Qwen the same screenshot and ask “What should Mario do next?”</p>
-<p>There are two things we need to tell Qwen. What does each letter mean? And what should the response look like? Here’s the relevant part of the prompt for the four moves in the demo.</p>
+<p>Let’s assign a letter to each move. Here’s the relevant part of the prompt I used in the demo.</p>
 <pre class="text"><code>Question (move): What should Mario do next?
 Options:
 a. run_right: Run right along the ground.
@@ -319,7 +297,7 @@ c. long_jump_over_pit_or_pipe: Long running jump to the right; clears a pit
 d. walk_left: Walk left to back away when a pipe or pit is too close (under
    32px) to jump.
 Answer with the letter of the single best option.</code></pre>
-<p>We then include the following JSON Schema in the prompt. The <code>enum</code> lists the four letters we accept, <code>required</code> makes sure we get a <code>move</code> and <code>additionalProperties</code> rules out extra fields.</p>
+<p>We then include the following JSON Schema in the prompt to specify the response format.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"object"</span><span class="fu">,</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"properties"</span><span class="fu">:</span> <span class="fu">{</span></span>
@@ -330,14 +308,15 @@ Answer with the letter of the single best option.</code></pre>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For example, if Qwen decides to hop over the Goomba, its entire response is</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"move"</span><span class="fu">:</span><span class="st">"b"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We map <code>b</code> back to <code>hop_over_enemy</code>. The description helps Qwen choose a move, but it only has to generate one letter to tell us which one.</p>
+<p>We map <code>b</code> back to <code>hop_over_enemy</code>.</p>
 <p>Why the letters? Try tokenising <code>hop_over_enemy</code> and <code>long_jump_over_pit_or_pipe</code>. To score either string we’d have to consider several tokens, each conditioned on the ones before it. By giving each move a single token we can compare all four at the same position, just after <code>{"move":"</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>move_ids <span class="op">=</span> [a_id, b_id, c_id, d_id]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>probs <span class="op">=</span> logits[move_ids].<span class="bu">float</span>().softmax(dim<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>move <span class="op">=</span> moves[torch.multinomial(probs, num_samples<span class="op">=</span><span class="dv">1</span>).item()]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here <code>moves</code> is in the same order as the options in the prompt. Check that each label is a single token with your tokenizer and the exact spacing you’ll use in the response. The same applies to <code>true</code> and <code>false</code>.</p>
-<p>The maths hasn’t changed. We’ve just gone from two terms in the denominator to four. The only thing that changed was that we needed to give a prompt explaining the letter options.</p>
-<p>While taking the maximum probability item is a valid option, it is often better to sample in case the model gets stuck making the same mistakes. Besides, if it is super confident of the next move it will simply have a higher probability. Here’s the same idea applied to Snake.</p>
+<p>The maths hasn’t changed. We’ve just gone from two terms in the denominator to four.</p>
+<p>Why sample instead of taking the most likely move? Imagine Mario repeatedly running into a pipe. Sampling gives him a chance to try something different.</p>
+<p>Here’s the same idea applied to Snake.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/jev/snake.gif" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -385,21 +364,22 @@ Answer with the letter of the single best option.</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The probability of hopping goes up to 75% when it’s labelled <code>a</code>. To get a single estimate for the move, we average the four numbers in bold. That gives us <span class="math inline">\((55 + 75 + 55 + 55)/4 = 60\%\)</span>. In <code>pytorch</code> we use the following to do this.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># We rotated the moves left by i places, so roll the probabilities right.</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>aligned <span class="op">=</span> [row.roll(shifts<span class="op">=</span>i, dims<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> i, row <span class="kw">in</span> <span class="bu">enumerate</span>(probs)]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>move_probs <span class="op">=</span> torch.stack(aligned).mean(dim<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notice how the probability of hopping jumps to 75% when it’s labelled <code>a</code>. Averaging the four numbers in bold gives us <span class="math inline">\((55 + 75 + 55 + 55)/4 = 60\%\)</span>. Here’s how we do this in PyTorch.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rotated_probs has shape [4, 4], one row per rotation.</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># We rotated the moves left by i places, so roll the probabilities right.</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>aligned <span class="op">=</span> [row.roll(shifts<span class="op">=</span>i, dims<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> i, row <span class="kw">in</span> <span class="bu">enumerate</span>(rotated_probs)]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>move_probs <span class="op">=</span> torch.stack(aligned).mean(dim<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Of course, I’ve just told you how important speed is and now I’m asking Qwen the same question four times. How do we keep the response time down to about 100 ms per move?</p>
 </section>
 <section id="a-draft-model-with-zero-parameters" class="level2">
-<h2 class="anchored" data-anchor-id="a-draft-model-with-zero-parameters">5. A draft model with zero parameters</h2>
+<h2 class="anchored" data-anchor-id="a-draft-model-with-zero-parameters">5. A Draft Model with Zero Parameters</h2>
 <p>Have a look at the first two rows of the table above. If we take the most likely letter in each row, Qwen would give us these two responses.</p>
 <pre class="text"><code>First prompt     {"move":"b"}
 Second prompt    {"move":"a"}</code></pre>
 <p>Both mean “hop over the Goomba”. We’ve changed the order of the options and exactly one character in the response has changed.</p>
 <p>Why am I asking a 2 billion parameter model to spell out <code>move</code> four times?</p>
-<p>Normally, an LLM generates one token at a time. With <a href="https://arxiv.org/abs/2211.17192">speculative decoding</a>, a smaller model guesses the next <span class="math inline">\(K\)</span> tokens and the larger model checks those guesses in one forward pass. Once we have a proposed sequence, we can score every position in parallel, much like we do during training. The causal mask ensures that each prediction only sees the tokens that came before it.</p>
-<p>In this case I didn’t have a smaller draft model. I simply guessed <code>a</code>. Every single time. The draft model was just a deterministic python function that took the json field arguments and output “a” as the value. That’s the entire draft.</p>
+<p>Normally, an LLM generates one token at a time. With <a href="https://arxiv.org/abs/2211.17192">speculative decoding</a>, a smaller model guesses the next <span class="math inline">\(K\)</span> tokens and the larger model verifies them in parallel in a single forward pass, much like we do during training.</p>
+<p>In my case, I didn’t need a smaller model. I simply guessed <code>a</code>. Every single time. My draft model was a deterministic Python function that populated every JSON field with <code>a</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"move"</span><span class="fu">:</span><span class="st">"a"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In vLLM the bit of code that supplies these guesses is called a <em>proposer</em>. I tokenise the part before the letter and the part after it separately so I know exactly where to insert my guess.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>prefix <span class="op">=</span> tokenizer.encode(<span class="st">'{"move":"'</span>, add_special_tokens<span class="op">=</span><span class="va">False</span>)</span>
@@ -412,8 +392,8 @@ Second prompt    {"move":"a"}</code></pre>
 </ul>
 </section>
 <section id="making-the-draft-work-with-xgrammar" class="level2">
-<h2 class="anchored" data-anchor-id="making-the-draft-work-with-xgrammar">6. Making the draft work with XGrammar</h2>
-<p>I made an assumption above that Qwen would agree with us on the formatting. Both of the following responses satisfy the JSON Schema in section 3. Can you spot the problem?</p>
+<h2 class="anchored" data-anchor-id="making-the-draft-work-with-xgrammar">6. Making the Draft Work with XGrammar</h2>
+<p>Remember how we assumed Qwen would agree with us on the formatting? Both of the following responses satisfy the JSON Schema in section 3. Can you spot the difference?</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"move"</span><span class="fu">:</span><span class="st">"b"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"move"</span><span class="fu">:</span> <span class="st">"b"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There’s an extra space after the colon. A JSON parser couldn’t care less. Our draft is a list of token IDs, so the first disagreement can happen before we even get to the letter.</p>
@@ -422,7 +402,7 @@ Second prompt    {"move":"a"}</code></pre>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> <span class="st">" "</span>.join(<span class="ss">f"Token(</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">)"</span> <span class="cf">for</span> i <span class="kw">in</span> suffix)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>letters <span class="op">=</span> <span class="st">" | "</span>.join(<span class="ss">f"Token(</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">)"</span> <span class="cf">for</span> i <span class="kw">in</span> move_ids)</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>grammar <span class="op">=</span> <span class="ss">f"root ::= </span><span class="sc">{</span>before<span class="sc">}</span><span class="ss"> move </span><span class="sc">{</span>after<span class="sc">}</span><span class="ch">\\</span><span class="ss">nmove ::= </span><span class="sc">{</span>letters<span class="sc">}</span><span class="ss">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>grammar <span class="op">=</span> <span class="ss">f"root ::= </span><span class="sc">{</span>before<span class="sc">}</span><span class="ss"> move </span><span class="sc">{</span>after<span class="sc">}</span><span class="ch">\n</span><span class="ss">move ::= </span><span class="sc">{</span>letters<span class="sc">}</span><span class="ss">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first rule fixes the sequence of tokens on either side of the move. The second gives Qwen a choice at precisely one position (<code>letters</code>). Internally, vLLM sets the logits of all disallowed tokens to <span class="math inline">\(-\infty\)</span> before applying the softmax.</p>
 <table class="caption-top table">
 <colgroup>
@@ -451,10 +431,10 @@ Second prompt    {"move":"a"}</code></pre>
 </tbody>
 </table>
 <p>Look at the middle row. We’ve just implemented the four-way softmax from section 3 inside the decoder. For the original <code>{"jump":true}</code> example we’d allow only the two token IDs for <code>true</code> and <code>false</code>.</p>
-<p>There’s one last detail, and that is to get the actual probabilities. On the vLLM engine, I set <code>logprobs_mode="processed_logprobs"</code> so it returns log probabilities <strong>after</strong> applying the mask. I then ask for the top four log probabilities with <code>logprobs=4</code>. At the letter position there are exactly four legal tokens, so I get the entire distribution back.</p>
+<p>There’s one last detail, and that is to get the actual probabilities. On the vLLM engine, I set <code>logprobs_mode="processed_logprobs"</code> so it returns log probabilities. I then ask for the top four log probabilities with <code>logprobs=4</code>. At the letter position there are exactly four legal tokens, so I get the entire distribution back.</p>
 <section id="how-much-faster-was-it" class="level3">
-<h3 class="anchored" data-anchor-id="how-much-faster-was-it">6.1 How much faster was it?</h3>
-<p>The four prompts in section 4 went through vLLM in one batch. On a single L40S, a decision took roughly 100 ms with all four rotations and 50 ms with a single prompt. That comparison tells us what debiasing cost. Both runs used speculative decoding.</p>
+<h3 class="anchored" data-anchor-id="how-much-faster-was-it">6.1 How Much Faster Was It?</h3>
+<p>On a single L40S, Mario took roughly 50 ms to make a decision without debiasing and 100 ms with debiasing. I batched all four rotations together in vLLM and used speculative decoding in both cases.</p>
 <p>To measure the benefit of speculation itself, I ran a separate benchmark with Qwen3.5-2B on an L40S. I used eight short questions and ran each one five times.</p>
 <table class="caption-top table">
 <thead>
@@ -469,26 +449,26 @@ Second prompt    {"move":"a"}</code></pre>
 <td style="text-align: right;">58–71 ms</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">XGrammar and a draft, first option correct</td>
+<td style="text-align: left;">XGrammar + draft (letter accepted)</td>
 <td style="text-align: right;">40 ms</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">XGrammar and a draft, first option incorrect</td>
+<td style="text-align: left;">XGrammar + draft (letter rejected)</td>
 <td style="text-align: right;">53 ms</td>
 </tr>
 </tbody>
 </table>
-<p>That extra verification step shows up quite nicely in the last two rows. With a response as short as Mario’s, there’s only so much time you can save. If all you need is one move and you have direct access to the model, you can even append <code>{"move":"</code> to the prompt and read all four logits in a single forward pass.</p>
+<p>Getting our guess wrong costs us an extra 13 ms. With a response as short as Mario’s, there’s only so much time you can save. If all you need is one move and you have direct access to the model, you can even append <code>{"move":"</code> to the prompt and read all four logits in a single forward pass.</p>
 <p>Where this gets really interesting is when you have lots of decisions to make in the same response. At Canva we knew 157 of the 190 output tokens before we’d seen the image. Using the same idea with a longer template <a href="https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/">brought median production latency down from 3.5 seconds to 240 ms</a>. Mario only needs one letter. We had 33 decisions to make.</p>
 </section>
 </section>
 <section id="what-if-i-have-more-than-one-question" class="level2">
-<h2 class="anchored" data-anchor-id="what-if-i-have-more-than-one-question">7. What if I have more than one question?</h2>
+<h2 class="anchored" data-anchor-id="what-if-i-have-more-than-one-question">7. What If I Have More Than One Question?</h2>
 <p>Let’s give Mario a break. I gave Qwen an image from Dragon Ball Z and asked it two questions in one call. Which age rating would it give the image? And more importantly, can it tell Vegeta from Goku?</p>
 <p>Here’s the JSON payload I used. I’ve shortened the base64 string for the image.</p>
 <div class="jev-payload">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"state"</span><span class="fu">:</span> <span class="st">"Which Dragon ball Z character is this?"</span><span class="fu">,</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"state"</span><span class="fu">:</span> <span class="st">"Which Dragon Ball Z character is this?"</span><span class="fu">,</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"questions"</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"rating"</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"choice"</span><span class="fu">,</span></span>
@@ -499,7 +479,7 @@ Second prompt    {"move":"a"}</code></pre>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"r18_plus"</span><span class="fu">:</span> <span class="st">"explicit, adults only"</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"Character"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"character"</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"choice"</span><span class="fu">,</span></span>
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"instructions"</span><span class="fu">:</span> <span class="st">"Which character?"</span><span class="fu">,</span></span>
 <span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"criteria"</span><span class="fu">:</span> <span class="fu">{</span></span>
@@ -518,9 +498,9 @@ Second prompt    {"move":"a"}</code></pre>
 </div>
 <p>And here’s the entire response from the model.</p>
 <div class="jev-payload">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"rating"</span><span class="fu">:</span><span class="st">"a"</span><span class="fu">,</span><span class="dt">"Character"</span><span class="fu">:</span><span class="st">"b"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"rating"</span><span class="fu">:</span><span class="st">"a"</span><span class="fu">,</span><span class="dt">"character"</span><span class="fu">:</span><span class="st">"b"</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Each question has its own set of letters. For <code>rating</code>, <code>a</code> means <code>pg</code>. For <code>Character</code>, <code>a</code> means Goku and <code>b</code> means Vegeta. So we can use the same trick as before, except now we have two positions in the JSON where Qwen gets to make a decision.</p>
+<p>Here <code>a</code> means PG and <code>b</code> means Vegeta. The only difference is that we now have two positions in the JSON where Qwen gets to make a decision.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/jev/dragon-ball-z.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -528,6 +508,18 @@ Second prompt    {"move":"a"}</code></pre>
 </figure>
 </div>
 <p>Notice that the two winning probabilities add up to more than 100%. We took a softmax over the three ratings at the first position and a separate softmax over the four characters at the second. Each set of bars adds up to 100% on its own.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>In wrapping this up, I want to focus on the three tricks that were used here:</p>
+<ol type="1">
+<li><strong>Softmax.</strong> Apply a softmax over just the tokens representing our possible answers.</li>
+<li><strong>Speculative decoding.</strong> Use a deterministic Python function to draft the entire JSON response.</li>
+<li><strong>XGrammar.</strong> Constrain the output so that the model can only disagree with the draft at the positions where it needs to make a decision.</li>
+</ol>
+<p>I purposely did not mention letter bias above because I doubt it’s important. My (untested) hypothesis is that, had I experimented with larger models (30B+) the debiasing step would have been unnecessary. In fact any of the current open source models in the decision space would have eliminated the need for this.</p>
+<p>If you want to take this a step further, try getting Mario to reason before making his next move. How much reasoning can you squeeze into 200 ms?</p>
+<p>Hint: You can use XGrammar to constrain the length of the reasoning output.</p>
 
 
 </section>
