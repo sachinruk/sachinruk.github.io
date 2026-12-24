@@ -42,3 +42,10 @@
 .jev-payload code span.st { color: #ffe0a3; }
 .jev-payload code span.kw { color: #ff9fc9; font-weight: bold; }
 .jev-payload code span.fu { color: #c2cde0; }
+
+/* Keep inline code readable in headings, tables and table of contents links. */
+body :is(h1, h2, h3, h4, h5, h6, #TOC, th, td) code:not(.sourceCode, pre code) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
