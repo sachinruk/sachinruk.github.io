@@ -1,7 +1,9 @@
 project:
   type: website
+  post-render: python3 _includes/reading_time.py
 
 website:
+  site-url: https://deepschool.ai
   title: "deepschool.ai"
   favicon: "images/favicon_logo.png"
   twitter-card: true
