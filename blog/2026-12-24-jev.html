@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2026-12-24">
 
-<title>jev – deepschool.ai</title>
+<title>Converting LLMs to Decision Models – deepschool.ai</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -145,11 +146,11 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="deepschool.ai">
+<meta property="og:title" content="Converting LLMs to Decision Models – deepschool.ai">
 <meta property="og:description" content="">
 <meta property="og:image" content="https://deepschool.ai/images/jev/mario.gif">
 <meta property="og:site_name" content="deepschool.ai">
-<meta name="twitter:title" content="deepschool.ai">
+<meta name="twitter:title" content="Converting LLMs to Decision Models – deepschool.ai">
 <meta name="twitter:description" content="">
 <meta name="twitter:image" content="https://deepschool.ai/images/jev/mario.gif">
 <meta name="twitter:card" content="summary_large_image">
@@ -217,7 +218,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><small class="reading-time">12 min read</small></header>
+<main class="content" id="quarto-document-content">
 <div class="newsletter-subscribe newsletter-top" id="newsletter-top">
   <form onsubmit="submitNewsletter(event, 'top')" class="newsletter-form-inline">
     <span class="newsletter-icon">✉</span>
@@ -232,12 +233,36 @@ window.Quarto = {
   <div class="newsletter-status" id="newsletter-status-top"></div>
 </div>
 
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Converting LLMs to Decision Models</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">LLMs</div>
+    <div class="quarto-category">Inference</div>
+    <div class="quarto-category">Machine Learning</div>
+  </div>
+  </div>
 
 
 
-<hr>
-<p>title: “Converting LLMs to Decision Models”</p>
-<p>date: 2026-12-24 categories: [LLMs, Inference, Machine Learning] excerpt: “I got Qwen to play Mario and Snake. Here’s how to get a probability for every move, and why my draft model is a JSON string.” image: ../images/jev/mario.gif toc: true —</p>
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 24, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+<small class="reading-time">12 min read</small></header>
+
+
 <p>TypeSafe’s Jev got the world talking about probabilities all over again. This blog is about how I converted a “normal” causal LLM like Qwen into a decision model. I got Qwen3.5-2B to play Super Mario Bros.&nbsp;I sampled each move from the probabilities shown on the right. No fine-tuning was involved in this work.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
