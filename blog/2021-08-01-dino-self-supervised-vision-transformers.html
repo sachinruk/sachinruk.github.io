@@ -225,9 +225,7 @@ window.Quarto = {
   <form onsubmit="submitNewsletter(event, 'top')" class="newsletter-form-inline">
     <span class="newsletter-icon">✉</span>
     <span class="newsletter-cta">Get notified of new posts</span>
-    <input type="text" name="firstName" placeholder="First name" class="newsletter-input" required="">
-    <input type="text" name="lastName" placeholder="Last name" class="newsletter-input" required="">
-    <input type="email" name="email" placeholder="Email address" class="newsletter-input" required="">
+    <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="newsletter-input" required="">
     <input type="text" name="website" class="newsletter-honeypot" tabindex="-1" autocomplete="off">
     <input type="hidden" name="token" value="nb-s8k2m9x4q7w1">
     <button type="submit" class="newsletter-btn">Subscribe</button>
@@ -679,9 +677,7 @@ Time to load fused_adam op: 29.516473054885864 seconds</code></pre>
   <p class="newsletter-description">Subscribe to get notified when I publish new posts about deep learning, ML engineering, and more.</p>
   <form onsubmit="submitNewsletter(event, 'bottom')" class="newsletter-form-stacked">
     <div class="newsletter-inputs">
-      <input type="text" name="firstName" placeholder="First name" class="newsletter-input" required="">
-      <input type="text" name="lastName" placeholder="Last name" class="newsletter-input" required="">
-      <input type="email" name="email" placeholder="Email address" class="newsletter-input" required="">
+      <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" class="newsletter-input" required="">
       <input type="text" name="website" class="newsletter-honeypot" tabindex="-1" autocomplete="off">
       <input type="hidden" name="token" value="nb-s8k2m9x4q7w1">
     </div>
@@ -693,7 +689,6 @@ Time to load fused_adam op: 29.516473054885864 seconds</code></pre>
 
 <script>
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxr107JdH9YC4h10TudqmmEFALfUZRGO9t1rDdJnFwqHTfuz6UW0mQjt50ubtYACsMtgw/exec';
-const FORM_TOKEN = 'nb-s8k2m9x4q7w1';
 
 function submitNewsletter(event, position) {
   event.preventDefault();
@@ -710,22 +705,15 @@ function submitNewsletter(event, position) {
     });
   };
 
-  const firstName = form.firstName.value.trim();
-  const lastName = form.lastName.value.trim();
   const email = form.email.value.trim();
-  const website = form.website.value;
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     showStatus('Please enter a valid email address.', 'newsletter-error');
     return;
   }
 
-  const formData = new FormData();
-  formData.append('firstName', firstName);
-  formData.append('lastName', lastName);
-  formData.append('email', email);
-  formData.append('website', website);
-  formData.append('token', FORM_TOKEN);
+  const formData = new FormData(form);
+  formData.set('email', email);
 
   showStatus('Subscribing...', '');
 
